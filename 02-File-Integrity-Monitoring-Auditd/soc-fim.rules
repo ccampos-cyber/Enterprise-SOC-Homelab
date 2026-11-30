@@ -1,0 +1,3 @@
+-w /etc/passwd -p wa -k identidad_usuarios
+-w /etc/shadow -p wa -k credenciales_sistema
+-w /etc/ssh/sshd_config.d/01-hardening.conf -p wa -k integridad_ssh
