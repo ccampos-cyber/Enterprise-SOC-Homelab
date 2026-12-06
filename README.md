@@ -1,8 +1,11 @@
 # Enterprise SOC & Ethical Pentesting Homelab
 
-Laboratorio corporativo simulado enfocado en defensa de datos (Blue Team), endurecimiento de infraestructura (Hardening), monitoreo de registros (SIEM/Logs), análisis forense de red y gestión de vulnerabilidades.
+Laboratorio corporativo simulado desplegado sobre hipervisor Bare-Metal *Proxmox VE* (AMD Ryzen 7 PRO), enfocado en defensa de datos (Blue Team), endurecimiento de infraestructura (Hardening), monitoreo de registros (SIEM/Logs), análisis forense de red y gestión de vulnerabilidades.
 
 ## Arquitectura y Módulos Implementados
+
+### Infraestructura Base: Virtualización Bare-Metal (Proxmox VE)
+* *Hipervisor:* Migración de nodos hacia servidor físico dedicado (Proxmox VE) con redes puente aisladas para simular entornos de producción, monitoreo SIEM y auditoría ofensiva.
 
 ### Módulo 01: Endurecimiento de Servidor Linux y Automatización de Detección SSH
 * *Control de Acceso (Hardening):* Deshabilitación de root y contraseñas; uso obligatorio de llaves Ed25519, límites de sesión y bloqueo de túneles (01-hardening.conf).
@@ -17,3 +20,6 @@ Laboratorio corporativo simulado enfocado en defensa de datos (Blue Team), endur
 
 ### Módulo 04: Evaluación de Vulnerabilidades y Remediación CIS (Lynis & rkhunter)
 * *Gestión de Postura de Seguridad:* Auditoría de 260 controles internos elevando el *Hardening Index de 63 a 73* mediante despliegue de rkhunter, políticas UMASK 027 y controles de identidad.
+
+### Módulo 05: Motor de Correlación Unificada de Logs (Mini-SIEM en Python)
+* *Correlación Multi-Fuente:* Script correlador_siem.py que cruza bloqueos perimetrales (fail2ban.log) con eventos de integridad de archivos (audit.log) para clasificar incidentes por nivel de riesgo.
